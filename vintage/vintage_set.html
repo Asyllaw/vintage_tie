@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en"> 
+ <head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Vintage Tie Set — Timeless Elegance</title> <!-- Luxury editorial typography --> 
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet"> 
+  <link rel="Stylesheet" href="style.css"> 
+ <style type="text/css" id="dcoder_stylesheet">/* =====================================================
+       DESIGN TOKENS
+       -----------------------------------------------------
+       These values MUST be derived from the uploaded images.
+       Replace only after sampling image colors.
+    ====================================================== */
+
+    :root {
+      --bg-primary: #D6C4AE;       /* image background tone */
+      --bg-secondary: #fdfdfd;
+      --bg-gradient-start: #efe4d9;
+      --bg-gradient-mid: #d6c4ae;
+      --bg-gradient-end: #f8f2ec;
+      --text-primary: #1f1f1f;     /* dominant dark tone */
+      --text-muted: #6b6b6b;
+      --accent: #1f1f1f;           /* no artificial color */
+      --border-subtle: #e5e5e5;
+      --card-bg: rgba(255,255,255,0.9);
+      --toggle-track: rgba(31, 31, 31, 0.08);
+      --toggle-thumb: #1f1f1f;
+      --panel-bg: rgba(255,255,255,0.92);
+
+      --font-serif: 'Playfair Display', serif;
+      --font-sans: 'Inter', sans-serif;
+    }
+
+    body.dark-mode {
+      --bg-primary: #17191d;
+      --bg-secondary: #1f2328;
+      --text-primary: #f3efe8;
+      --text-muted: #b8b3a8;
+      --accent: #e6d6b5;
+      --border-subtle: rgba(255,255,255,0.08);
+      --card-bg: rgba(255,255,255,0.05);
+      --toggle-track: rgba(255,255,255,0.14);
+      --toggle-thumb: #f3efe8;
+      --panel-bg: rgba(20, 24, 30, 0.92);
+      background: linear-gradient(180deg, #141821 0%, #11151b 45%, #191e26 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background: linear-gradient(180deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid) 45%, var(--bg-gradient-end) 100%);
+      line-height: 1.6;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 2rem;
+      box-shadow: 0 30px 70px rgba(31, 31, 31, 0.18);
+      background: #fff;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    /* =====================================================
+       HERO SECTION
+    ====================================================== */
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: center;
+      background: var(--bg-secondary);
+      border-radius: 2rem;
+      box-shadow: 0 28px 70px rgba(31, 31, 31, 0.14);
+      padding: 3rem;
+    }
+
+    .hero-text h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 4vw, 3.8rem);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-text p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 2rem;
+    }
+
+    .price {
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-primary {
+      display: inline-block;
+      padding: 1rem 2.8rem;
+      border: 1px solid var(--accent);
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border-radius: 999px;
+      box-shadow: 0 18px 35px rgba(31, 31, 31, 0.12);
+    }
+
+    .cta-primary:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================
+       SECTION HEADERS
+    ====================================================== */
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-subtext {
+      max-width: 600px;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================
+       PRODUCT STORY
+    ====================================================== */
+
+    .story {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      box-shadow: 0 24px 60px rgba(31, 31, 31, 0.08);
+      border-radius: 2rem;
+      padding: 2.5rem 2rem;
+    }
+
+    /* =====================================================
+       WHAT'S INCLUDED
+    ====================================================== */
+
+    .included-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .included-item {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      background: var(--card-bg);
+      border-radius: 1.25rem;
+      padding: 1.25rem;
+      box-shadow: 0 18px 40px rgba(31, 31, 31, 0.08);
+      border: 1px solid rgba(229, 229, 229, 0.9);
+      overflow: hidden;
+      position: relative;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      cursor: pointer;
+    }
+
+    .included-item-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 1rem;
+      margin-bottom: 1rem;
+      transform: translateY(0);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .included-item:hover .included-item-image {
+      transform: translateY(-30px);
+    }
+
+    .included-item-text {
+      font-weight: 500;
+      text-align: center;
+      padding: 0 0.5rem;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .why-item {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.5rem;
+      background: var(--card-bg);
+      border-radius: 1.5rem;
+      padding: 2rem 1.75rem 1.5rem;
+      box-shadow: 0 22px 50px rgba(31, 31, 31, 0.08);
+      border: 1px solid rgba(229, 229, 229, 0.9);
+    }
+
+    .why-item h4 {
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+
+    .pricing {
+      text-align: center;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      padding: 3rem 2rem 2rem;
+      border-radius: 2rem;
+      box-shadow: 0 30px 70px rgba(31, 31, 31, 0.13);
+    }
+
+    .pricing .price {
+      font-size: 1.6rem;
+      margin: 1.5rem 0 2.5rem;
+    }
+    
+    .trust {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .order-form {
+      display: grid;
+      gap: 1.25rem;
+      padding: 2rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.5rem;
+      margin-top: 2rem;
+      box-shadow: 0 28px 70px rgba(31, 31, 31, 0.12);
+    }
+
+    .order-form label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .order-form input,
+    .order-form textarea,
+    .order-form select {
+      width: 100%;
+      padding: 0.95rem 1rem;
+      border: 1px solid #d6c4ae;
+      border-radius: 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      color: var(--text-primary);
+      background: #fff;
+    }
+
+    .order-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .order-form .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .order-form button {
+      width: max-content;
+      padding: 1rem 2.4rem;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      border-radius: 0.85rem;
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+      font-weight: 600;
+    }
+
+    .order-form button:hover {
+      opacity: 0.9;
+    }
+
+    .order-summary {
+      padding: 1.75rem;
+      background: #f8f4ee;
+      border-radius: 1.25rem;
+      color: var(--text-primary);
+      border: 1px solid #e9e2d9;
+    }
+
+    .order-summary h3 {
+      margin-bottom: 1rem;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+    }
+
+    .order-summary p {
+      margin-bottom: 0.6rem;
+      color: var(--text-muted);
+    }
+
+    .final-cta {
+      text-align: center;
+      background: var(--bg-secondary);
+      padding: 3.5rem 2rem 6rem;
+      border-radius: 2rem;
+      box-shadow: 0 28px 70px rgba(31, 31, 31, 0.12);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .included-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .order-form .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .included-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =====================================================
+       NAVBAR
+    ====================================================== */
+
+    nav {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 12px 40px rgba(31, 31, 31, 0.1);
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar-brand {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.5px;
+    }
+
+    .navbar-menu {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .navbar-menu a {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      transition: color 0.3s ease;
+      position: relative;
+      font-weight: 500;
+    }
+
+    .navbar-menu a:hover {
+      color: var(--text-muted);
+    }
+
+    .nav-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .nav-dropdown > a::after {
+      content: '▼';
+      font-size: 0.65rem;
+      margin-left: 0.6rem;
+      opacity: 0.6;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      list-style: none;
+      min-width: 240px;
+      box-shadow: 0 20px 60px rgba(31, 31, 31, 0.15);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      padding: 0.5rem 0;
+      margin-top: 0.5rem;
+    }
+
+    .nav-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu li a {
+      display: block;
+      padding: 0.85rem 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+    }
+
+    .dropdown-menu li a:hover {
+      background: rgba(214, 196, 174, 0.3);
+      color: var(--text-primary);
+      padding-left: 1.75rem;
+    }
+
+    .cart-icon {
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      display: inline-block;
+    }
+
+    .cart-icon:hover {
+      transform: scale(1.15) rotate(10deg);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 0.6rem 0.95rem;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .theme-toggle input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .theme-toggle .slider {
+      width: 3rem;
+      height: 1.4rem;
+      border-radius: 999px;
+      background: var(--toggle-track);
+      position: relative;
+      transition: background 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle .slider::before {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      background: var(--toggle-thumb);
+      transition: transform 0.3s ease, background 0.3s ease;
+      transform: translateX(0);
+    }
+
+    .theme-toggle input:checked + .slider::before {
+      transform: translateX(1.5rem);
+    }
+
+    /* =====================================================
+       FOOTER
+    ====================================================== */
+
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 6rem;
+      box-shadow: 0 -12px 40px rgba(31, 31, 31, 0.08);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4.5rem 2rem 3rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3rem;
+    }
+
+    .footer-section h4 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section li {
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-section a {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: all 0.3s ease;
+    }
+
+    .footer-section a:hover {
+      color: var(--text-primary);
+      padding-left: 0.3rem;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.75rem;
+      font-size: 0.9rem;
+      font-family: var(--font-sans);
+      background: #fff;
+      color: var(--text-primary);
+      transition: border-color 0.3s ease;
+    }
+
+    .newsletter-form input:focus {
+      outline: none;
+      border-color: var(--text-muted);
+      box-shadow: 0 0 0 3px rgba(214, 196, 174, 0.2);
+    }
+
+    .newsletter-form button {
+      padding: 0.85rem 1.75rem;
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+      border-radius: 0.75rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-family: var(--font-sans);
+    }
+
+    .newsletter-form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(31, 31, 31, 0.15);
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 1.25rem;
+      font-size: 1.4rem;
+    }
+
+    .social-icons a {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease, background 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.8rem;
+      height: 2.8rem;
+      border-radius: 50%;
+      background: var(--panel-bg);
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .social-icons a svg {
+      width: 1.2rem;
+      height: 1.2rem;
+      fill: currentColor;
+      display: block;
+    }
+
+    .social-icons a:hover {
+      transform: scale(1.25) translateY(-3px);
+      filter: brightness(0.85);
+      background: rgba(214, 196, 174, 0.18);
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .navbar-menu {
+        gap: 1.5rem;
+        font-size: 0.9rem;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        padding: 3rem 2rem 2rem;
+      }
+
+      .dropdown-menu {
+        min-width: 200px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar-menu {
+        gap: 0.75rem;
+        font-size: 0.8rem;
+      }
+
+      .navbar-menu a {
+        font-size: 0.85rem;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+      }
+
+      .newsletter-form input,
+      .newsletter-form button {
+        width: 100%;
+      }
+    }</style></head> 
+ <body> <!-- NAVBAR --> 
+  <nav>
+    <div class="navbar">
+      <div class="navbar-brand">Vintage Ties</div>
+      <ul class="navbar-menu">
+        <li><a href="#home">Home</a></li>
+        <li>
+          <div class="nav-dropdown">
+            <a href="#shop">Shop</a>
+            <ul class="dropdown-menu">
+              <li><strong style="padding: 0.75rem 1.5rem; display: block; color: var(--text-primary);">By Era</strong></li>
+              <li><a href="#">1940s</a></li>
+              <li><a href="#">1950s</a></li>
+              <li><a href="#">1960s</a></li>
+              <li><a href="#">1970s</a></li>
+              <li><strong style="padding: 0.75rem 1.5rem; display: block; color: var(--text-primary); margin-top: 0.5rem; border-top: 1px solid #e5e5e5;">By Style</strong></li>
+              <li><a href="#">Silk</a></li>
+              <li><a href="#">Knit</a></li>
+              <li><a href="#">Skinny</a></li>
+              <li><a href="#">Novelty</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#" class="cart-icon">🛒</a></li>
+        <li>
+          <label class="theme-toggle" for="theme-switch">
+            <span>Light</span>
+            <input id="theme-switch" type="checkbox" aria-label="Toggle dark mode">
+            <span class="slider"></span>
+          </label>
+        </li>
+      </ul>
+    </div>
+  </nav>
+<!-- HERO -->
+  <section class="hero container"> 
+   <div class="hero-text"> 
+    <h1>Vintage Elegance,<br>Perfectly Curated</h1> 
+    <p> A refined vintage tie set designed for men who value timeless style, quiet confidence, and thoughtful detail. </p> 
+    <div class="price">
+      ₦68,500 
+    </div> <a href="#order" class="cta-primary">Order This Set</a> 
+   </div> <!-- Primary product image from uploaded assets --> 
+   <img src="image/Gemini_Generated_Image_76xwox76xwox76xw.png" alt="Vintage Tie Set"> 
+  </section> <!-- PRODUCT STORY --> 
+  <section class="story container"> 
+   <h2 class="section-title">A Thoughtful Expression of Style</h2> 
+   <p class="section-subtext"> This vintage tie set is carefully assembled to deliver balance, harmony, and understated luxury. Each piece complements the other, creating a polished look that feels intentional and timeless. </p> 
+  </section> <!-- WHAT'S INCLUDED --> 
+  <section class="container"> 
+   <h2 class="section-title">What’s Included</h2> 
+   <div class="included-grid"> 
+    <div class="included-item">
+      <img src="image/tie.jpg" alt="Vintage patterned tie" class="included-item-image">
+      <div class="included-item-text">Vintage patterned tie</div>
+    </div> 
+    <div class="included-item">
+      <img src="image/pocket-square.jpg" alt="Matching pocket square" class="included-item-image">
+      <div class="included-item-text">Matching pocket square</div>
+    </div> 
+    <div class="included-item">
+      <img src="image/gettyimages-171110314-612x612.jpg" alt="Coordinated cufflinks" class="included-item-image">
+      <div class="included-item-text">Coordinated cufflinks</div>
+    </div> 
+    <div class="included-item">
+      <img src="image/tieclip.jpg" alt="Minimalist tie clip" class="included-item-image">
+      <div class="included-item-text">Minimalist tie clip</div>
+    </div> 
+   </div> 
+  </section> <!-- WHY THIS SET --> 
+  <section class="container"> 
+   <h2 class="section-title">Why This Set</h2> 
+   <div class="why-grid"> 
+    <div class="why-item"> 
+     <h4>Timeless Vintage Appeal</h4> 
+     <p>Designed to remain relevant beyond trends.</p> 
+    </div> 
+    <div class="why-item"> 
+     <h4>Professionally Curated</h4> 
+     <p>Each piece is selected to work seamlessly together.</p> 
+    </div> 
+    <div class="why-item"> 
+     <h4>Ideal for Formal &amp; Gifting</h4> 
+     <p>Suitable for events, work, or refined gifting.</p> 
+    </div> 
+    <div class="why-item"> 
+     <h4>Premium Finish</h4> 
+     <p>Attention to texture, detail, and presentation.</p> 
+    </div> 
+   </div> 
+  </section> <!-- PRICING CTA --> 
+  <section id="order" class="pricing container"> 
+   <h2 class="section-title">Complete Vintage Set</h2> 
+   <div class="price">
+     ₦68,500 
+   </div>
+   <form class="order-form"> 
+    <div class="form-row"> 
+     <div>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Your full name" required>
+     </div>
+     <div>
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required>
+     </div>
+    </div>
+    <div class="form-row"> 
+     <div>
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" placeholder="0812 345 6789" required>
+     </div>
+     <div>
+      <label for="quantity">Quantity</label>
+      <select id="quantity" name="quantity">
+       <option value="1">1 set</option>
+       <option value="2">2 sets</option>
+       <option value="3">3 sets</option>
+      </select>
+     </div>
+    </div>
+    <div>
+     <label for="address">Shipping Address</label>
+     <textarea id="address" name="address" placeholder="Street, city, state, and any delivery note" required></textarea>
+    </div>
+    <div class="order-summary">
+     <h3>Order summary</h3>
+     <p>Product: Vintage Tie Set</p>
+     <p>Price per set: ₦68,500</p>
+     <p>Delivery: Nationwide within Nigeria</p>
+     <p>Payment: Card, transfer, or mobile payment</p>
+    </div>
+    <button type="submit">Place Order</button>
+   </form>
+  </section> <!-- TRUST --> 
+  <section class="trust container"> 
+   <p>Nationwide delivery within Nigeria</p> 
+   <p>Secure payments · Simple satisfaction policy</p> 
+  </section> <!-- FINAL CTA --> 
+  <section class="final-cta container"> 
+   <h2 class="section-title">Refine Your Look</h2> <a href="#order" class="cta-primary">Order This Vintage Set</a> 
+  </section> 
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Customer Support</h4>
+        <ul>
+          <li><a href="#">Shipping & Returns</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Size/Width Guide</a></li>
+          <li><a href="#">Condition Grading</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>The Shop</h4>
+        <ul>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Gift Cards</a></li>
+          <li><a href="#">Tie Care Guide</a></li>
+          <li><a href="#">Sale Items</a></li>
+          <li><a href="#">Our Collections</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Return Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Join the Collector's Club</h4>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Get exclusive updates, new arrivals, and special offers.</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Enter your email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Follow Us</h4>
+        <div class="social-icons">
+          <a href="#" title="Instagram"><img src="svg/instagram-1-svgrepo-com.svg" alt="Instagram"></a>
+          <a href="#" title="Pinterest"><img src="svg/pinterest-svgrepo-com.svg" alt="Pinterest"></a>
+          <a href="#" title="Facebook"><img src="svg/facebook-svgrepo-com.svg" alt="Facebook"></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Vintage Ties. All rights reserved. | Crafted with care for discerning collectors.</p>
+    </div>
+  </footer>
+  <script>
+    const themeSwitch = document.getElementById('theme-switch');
+    const themeLabel = document.querySelector('.theme-toggle span');
+    const applyTheme = theme => {
+      document.body.classList.toggle('dark-mode', theme === 'dark');
+      themeSwitch.checked = theme === 'dark';
+      themeLabel.textContent = theme === 'dark' ? 'Dark' : 'Light';
+    };
+
+    const savedTheme = localStorage.getItem('vintageTheme');
+    if (savedTheme) {
+      applyTheme(savedTheme);
+    } else {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(prefersDark ? 'dark' : 'light');
+    }
+
+    themeSwitch.addEventListener('change', () => {
+      const theme = themeSwitch.checked ? 'dark' : 'light';
+      applyTheme(theme);
+      localStorage.setItem('vintageTheme', theme);
+    });
+  </script>
+</body></html>
