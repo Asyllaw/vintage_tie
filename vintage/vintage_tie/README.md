@@ -1,2 +1,0 @@
-# vintage_tie
-
